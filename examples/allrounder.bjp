@@ -1,0 +1,27 @@
+# All-Rounder showcase: Imports, Structs, Dynamic Lists, Dicts, Strings, File I/O & JSON
+import "utils.bjp"
+import math
+import json
+
+fn main():
+    print(greet_banner("  bjp v0.5.0 all-rounder  "))
+
+    # 1. Structs with named args & methods
+    let v1 = Vector2(x: 3.0, y: 4.0)
+    let v2 = Vector2(x: 1.0, y: 2.0)
+    let v3 = v1.add(v2)
+    print("Vector length:", v1.length(), "| Combined x:", v3.x)
+
+    # 2. Dynamic lists (push / pop / for-each)
+    let mut langs: str[] = []
+    langs.push("Python")
+    langs.push("Rust")
+    langs.push("BJP")
+    for item in langs:
+        print("Lang:", item)
+
+    # 3. Dictionaries & JSON
+    let mut scores = {"python": 85, "rust": 95}
+    scores["bjp"] = 100
+    print("BJP score:", scores["bjp"], "| JSON:", json.stringify(scores))
+    print("cos(0):", math.cos(0.0), "| sin(0):", math.sin(0.0))

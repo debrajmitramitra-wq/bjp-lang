@@ -1,0 +1,16 @@
+# Hello World in BJP (Boundless JIT Programming)
+
+fn greet(name: str, year: int):
+    print("Welcome to BJP — Boundless JIT Programming!")
+    print("Creator:", name, "| Year:", year)
+
+fn main():
+    let author = "Debraj Mitra"
+    let version_year = 2026
+    greet(author, version_year)
+
+    let scores = [95, 98, 100]
+    let mut total = 0
+    for i in 0..len(scores):
+        total += scores[i]
+    print("Average score:", float(total) / float(len(scores)))

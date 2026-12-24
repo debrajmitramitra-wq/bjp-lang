@@ -1,0 +1,30 @@
+# BJP v0.5.0 — Super Easy Beginner Script (No fn main() needed!)
+
+let name = "Debraj"
+let age = 21
+
+# 1. Python-style f-strings & auto string concatenation
+print(f"Welcome {name}! Next year you will be {age + 1}.")
+print("Auto concat works too -> Age: " + age)
+
+# 2. Mixed int + float math works naturally
+let total = 10 + 2.5
+print("10 + 2.5 =", total)
+
+# 3. Empty lists & dicts infer their type automatically!
+let mut langs = []
+langs.push("Python")
+langs.push("Rust")
+langs.push("BJP")
+
+let mut scores = {}
+scores["BJP"] = 100
+
+print(f"Languages: {len(langs)} | Top: {langs[2]} | Score: {scores['BJP']}")
+
+# 4. Helper functions work right alongside top-level code
+fn square(n: int) -> int:
+    return n * n
+
+for i in 1..=4:
+    print(f"{i} squared = {square(i)}")

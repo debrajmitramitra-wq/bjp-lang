@@ -1,0 +1,28 @@
+# BJP Benchmark: fib(38) + Prime Sieve(2,000,000)
+fn fib(n: int) -> int:
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)
+
+fn sieve(limit: int) -> int:
+    let flags = alloc_bool(limit + 1)
+    let mut i = 2
+    while i * i <= limit:
+        if not flags[i]:
+            let mut j = i * i
+            while j <= limit:
+                flags[j] = true
+                j += i
+        i += 1
+    let mut count = 0
+    for k in 2..=limit:
+        if not flags[k]:
+            count += 1
+    return count
+
+let t0 = clock_ms()
+let f = fib(38)
+let t1 = clock_ms()
+let p = sieve(2_000_000)
+let t2 = clock_ms()
+print("BJP    | fib(38)=" + f + " (" + (t1 - t0) + " ms) | primes=" + p + " (" + (t2 - t1) + " ms)")

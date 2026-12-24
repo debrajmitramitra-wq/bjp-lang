@@ -1,0 +1,16 @@
+# Web Server written in BJP (Boundless JIT Programming)
+import http
+
+fn handle_request(method: str, path: str) -> str:
+    if path == "/":
+        return "Welcome to BJP Web Server! Try /hello or /about"
+    elif path == "/hello":
+        return "Hello from compiled WebAssembly BJP!"
+    elif path == "/about":
+        return "BJP v0.5.0 — Created by Debraj Mitra"
+    else:
+        return "404 Not Found: " + method + " " + path
+
+fn main():
+    print("Starting BJP HTTP server on port 4000...")
+    http.serve(4000, "handle_request")

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Compiled outputs
+*.wasm
+*.exe
+*.out
+dist/
+build/
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Environment & secrets
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

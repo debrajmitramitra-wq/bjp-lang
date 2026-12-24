@@ -1,0 +1,14 @@
+# Reusable module for BJP multi-file import example
+
+struct Vector2:
+    mut x: float
+    mut y: float
+
+    fn length(self) -> float:
+        return sqrt(self.x * self.x + self.y * self.y)
+
+    fn add(self, other: Vector2) -> Vector2:
+        return Vector2(x: self.x + other.x, y: self.y + other.y)
+
+fn greet_banner(title: str) -> str:
+    return "=== " + title.upper().trim() + " ==="

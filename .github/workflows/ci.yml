@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 22]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Install g++ (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Check C++ compiler availability
+        run: g++ --version
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Smoke-test CLI and examples
+        shell: bash
+        run: |
+          node bin/bjp.js version
+          node bin/bjp.js check examples/hello.bjp
+          node bin/bjp.js run examples/easy_start.bjp
+          node bin/bjp.js run examples/allrounder.bjp
+          node bin/bjp.js run examples/primes.bjp
+          node bin/bjp.js run examples/easy_start.bjp --native

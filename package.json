@@ -1,0 +1,48 @@
+{
+  "name": "bjp-lang",
+  "version": "0.5.0",
+  "description": "BJP (Boundless JIT Programming) — A Python-ergonomic, Rust-safe, WebAssembly & native C++20 compiled programming language.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Debraj Mitra",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/debrajmitramitra-wq/bjp-lang.git"
+  },
+  "homepage": "https://github.com/debrajmitramitra-wq/bjp-lang#readme",
+  "bugs": {
+    "url": "https://github.com/debrajmitramitra-wq/bjp-lang/issues"
+  },
+  "keywords": [
+    "programming-language",
+    "compiler",
+    "webassembly",
+    "wasm",
+    "jit",
+    "cpp",
+    "native",
+    "static-typing",
+    "zero-dependency",
+    "bjp"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "benchmarks/",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "bjp": "./bin/bjp.js"
+  },
+  "scripts": {
+    "test": "node tests/run_tests.js",
+    "bench": "node bin/bjp.js bench",
+    "repl": "node bin/bjp.js repl",
+    "learn": "node bin/bjp.js learn"
+  }
+}
